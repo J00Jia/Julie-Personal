@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Yizhen Jia | Growth Systems & Corporate Strategy</title>
+  <meta name="description" content="Corporate Growth Systems & Business Strategy — disciplined performance environments for scalable growth.">
+  <meta name="theme-color" content="#F7F2EA">
+
+  <!-- Optional fonts (safe to remove if you want fully offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#F7F2EA;            /* warm beige */
+      --surface:#FFFCF7;       /* soft ivory */
+      --surface2:#FBF6EE;      /* slightly deeper ivory */
+      --text:#231F1A;          /* deep warm black */
+      --muted:#6B6158;         /* warm gray */
+      --border:#E7DDCF;        /* beige line */
+      --accent:#B08968;        /* caramel */
+      --accent2:#DDB892;       /* light caramel */
+      --shadow: 0 22px 60px rgba(35,31,26,.10);
+      --shadow2: 0 10px 26px rgba(35,31,26,.08);
+      --radius: 20px;
+      --radius2: 16px;
+      --max: 1060px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(1100px 600px at 16% 10%, rgba(221,184,146,.32), transparent 60%),
+        radial-gradient(900px 520px at 86% 20%, rgba(176,137,104,.18), transparent 55%),
+        var(--bg);
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      line-height:1.6;
+      letter-spacing:.1px;
+    }
+    a{ color:inherit; text-decoration:none; }
+    .wrap{ max-width:var(--max); margin:0 auto; padding:24px 20px 84px; }
+
+    /* Topbar */
+    .topbar{
+      position:sticky; top:0;
+      z-index:20;
+      backdrop-filter: blur(10px);
+      background: rgba(247,242,234,.74);
+      border-bottom: 1px solid rgba(231,221,207,.85);
+    }
+    .topbar-inner{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:14px 20px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .brand{
+      display:flex;
+      flex-direction:column;
+      line-height:1.15;
+    }
+    .brand strong{
+      font-family:"Playfair Display", serif;
+      font-weight:600;
+      font-size:18px;
+      letter-spacing:.3px;
+    }
+    .brand span{
+      font-size:12px;
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .nav{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .nav a{
+      font-size:13px;
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      background: rgba(255,252,247,.56);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+    }
+    .nav a:hover{
+      transform: translateY(-1px);
+      border-color: rgba(176,137,104,.48);
+      background: rgba(255,252,247,.92);
+    }
+
+    /* Hero */
+    .hero{
+      margin-top:26px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      border: 1px solid var(--border);
+      background: rgba(255,252,247,.80);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .card.soft{
+      background: rgba(251,246,238,.78);
+      box-shadow: var(--shadow2);
+      border-radius: var(--radius2);
+    }
+
+    .headline{
+      margin:0 0 10px;
+      font-family:"Playfair Display", serif;
+      font-weight:600;
+      font-size:46px;
+      line-height:1.08;
+      letter-spacing:.4px;
+    }
+    @media (max-width: 520px){
+      .headline{ font-size:38px; }
+    }
+    .role{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border:1px solid rgba(231,221,207,.9);
+      border-radius:999px;
+      background: rgba(255,252,247,.62);
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:12px;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(176,137,104,.14);
+      flex:0 0 auto;
+    }
+    .subhead{
+      margin:0 0 16px;
+      color:var(--muted);
+      font-size:15px;
+      max-width:70ch;
+    }
+
+    .cta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255,252,247,.86);
+      transition: transform .18s ease, border-color .18s ease, background .18s ease;
+      font-size:14px;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(176,137,104,.55);
+      background: rgba(255,252,247,.98);
+    }
+    .btn.primary{
+      border-color: rgba(176,137,104,.62);
+      background: linear-gradient(180deg, rgba(221,184,146,.55), rgba(255,252,247,.86));
+    }
+    .btn.ghost{
+      background: rgba(255,252,247,.52);
+    }
+
+    .mini{
+      margin-top:12px;
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    /* Section primitives */
+    .section{
+      margin-top:16px;
+    }
+    .kicker{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:10px;
+    }
+    .kicker h2{
+      margin:0;
+      font-size:13px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--muted);
+      font-weight:600;
+    }
+    .kicker .line{
+      height:1px;
+      flex:1;
+      background: linear-gradient(90deg, rgba(231,221,207,.0), rgba(231,221,207,.98));
+    }
+    .title{
+      margin:0 0 10px;
+      font-family:"Playfair Display", serif;
+      font-weight:600;
+      font-size:22px;
+    }
+    .p{ margin:0; color:var(--muted); font-size:14px; }
+
+    /* Pillars */
+    .pillars{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+    .pillar{
+      border:1px solid var(--border);
+      border-radius: 16px;
+      background: rgba(255,252,247,.82);
+      padding:14px 14px 12px;
+    }
+    .pillar strong{
+      font-weight:600;
+      font-size:14px;
+      display:block;
+      margin-bottom:6px;
+    }
+    .pillar ul{
+      margin:0;
+      padding-left:18px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .pillar li{ margin:6px 0; }
+
+    /* Architecture grid */
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 900px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+    .frame{
+      border:1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255,252,247,.80);
+      padding:16px;
+      box-shadow: 0 10px 24px rgba(35,31,26,.06);
+    }
+    .frame .label{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:8px;
+    }
+    .badge{
+      font-size:12px;
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(231,221,207,.95);
+      background: rgba(221,184,146,.14);
+      color: var(--muted);
+    }
+    .frame h3{
+      margin:0;
+      font-size:16px;
+      font-weight:600;
+    }
+    .frame p{
+      margin:8px 0 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .frame ul{
+      margin:10px 0 0;
+      padding-left:18px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .frame li{ margin:6px 0; }
+
+    /* Experience */
+    .xp{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:12px;
+      margin-top:10px;
+    }
+    .xp-item{
+      border:1px solid var(--border);
+      border-radius: 18px;
+      background: rgba(255,252,247,.84);
+      padding:16px;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .xp-item:hover{
+      transform: translateY(-1px);
+      border-color: rgba(176,137,104,.42);
+    }
+    .xp-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .xp-role{
+      font-weight:600;
+      font-size:15px;
+    }
+    .xp-meta{
+      color:var(--muted);
+      font-size:13px;
+      white-space:nowrap;
+    }
+    .xp-bullets{
+      margin:10px 0 0;
+      padding-left:18px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .xp-bullets li{ margin:6px 0; }
+
+    /* Foot */
+    footer{
+      margin-top:28px;
+      text-align:center;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .muted{
+      color:var(--muted);
+    }
+
+    /* Small utility */
+    .sep{ height:12px; }
+    .quote{
+      margin-top:10px;
+      padding:12px 14px;
+      border-left: 3px solid rgba(176,137,104,.55);
+      background: rgba(221,184,146,.10);
+      border-radius: 14px;
+      color: var(--muted);
+      font-size:14px;
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <strong>Yizhen Jia</strong>
+        <span>Corporate Growth Systems · BizOps Strategy</span>
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="#lens">Lens</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#impact">Impact</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="card">
+        <div class="role"><span class="dot"></span> Growth Systems & Corporate Strategy</div>
+        <h1 class="headline">Disciplined growth, designed as a system.</h1>
+        <p class="subhead">
+          I build structured performance environments—turning operational volatility into financial visibility,
+          governance, and scalable execution.
+        </p>
+
+        <div class="cta" id="contact">
+          <!-- TODO: replace with your preferred email -->
+          <a class="btn primary" href="mailto:jia.yizh@northeastern.edu" aria-label="Email">
+            <span class="dot" style="width:9px;height:9px;box-shadow:0 0 0 5px rgba(176,137,104,.14)"></span>
+            Contact
+          </a>
+          <!-- TODO: replace with your LinkedIn -->
+          <a class="btn" href="https://linkedin.com/in/yizhen-jia-990922273/" target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          <a class="btn ghost" href="#experience">View experience</a>
+        </div>
+
+        <p class="mini">
+          Tools: Python · SQL · Excel · Power BI · Tableau
+        </p>
+      </div>
+
+      <div class="card soft">
+        <div class="kicker">
+          <h2>Positioning</h2><div class="line"></div>
+        </div>
+        <p class="title">What I optimize</p>
+        <p class="p">
+          Not metrics in isolation—decision quality. I work where growth, risk, and execution meet:
+          defining benchmarks, designing reporting cadence, and structuring accountability across teams.
+        </p>
+
+        <div class="sep"></div>
+
+        <div class="kicker">
+          <h2>Operating principle</h2><div class="line"></div>
+        </div>
+        <div class="quote">
+          Growth is not acceleration — it is structured stability.
+        </div>
+      </div>
+    </section>
+
+    <!-- LENS -->
+    <section class="section card" id="lens">
+      <div class="kicker">
+        <h2>Strategic lens</h2><div class="line"></div>
+      </div>
+      <p class="title">A growth system is built on governance</p>
+      <p class="p">
+        I approach business operations through structural design rather than short-term optimization.
+        Sustainable scale requires disciplined visibility, quantified risk, and capital-aware execution.
+      </p>
+
+      <div class="pillars" role="list">
+        <div class="pillar" role="listitem">
+          <strong>Visibility before velocity</strong>
+          <ul>
+            <li>Standardize benchmarks and KPI definitions</li>
+            <li>Reduce decision latency via automated cadence</li>
+            <li>Make performance comparable across regions and partners</li>
+          </ul>
+        </div>
+
+        <div class="pillar" role="listitem">
+          <strong>Discipline before scale</strong>
+          <ul>
+            <li>Translate noise into signal with clear thresholds</li>
+            <li>Protect margin integrity with variance framing</li>
+            <li>Measure efficiency before expanding complexity</li>
+          </ul>
+        </div>
+
+        <div class="pillar" role="listitem">
+          <strong>Governance before optimization</strong>
+          <ul>
+            <li>Define accountability: who owns what, and when</li>
+            <li>Establish escalation rules for early signals</li>
+            <li>Align cross-functional stakeholders on one narrative</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE -->
+    <section class="section card" id="architecture">
+      <div class="kicker">
+        <h2>Growth system architecture</h2><div class="line"></div>
+      </div>
+      <p class="title">How I structure scalable execution</p>
+      <p class="p">
+        A practical framework to convert performance volatility into decision-ready visibility—so growth remains measurable,
+        controlled, and repeatable.
+      </p>
+
+      <div class="sep"></div>
+
+      <div class="grid">
+        <div class="frame">
+          <div class="label">
+            <span class="badge">Pillar 01</span>
+            <h3>Performance infrastructure</h3>
+          </div>
+          <p>Design KPI governance and reporting cadence to create a stable, comparable performance baseline.</p>
+          <ul>
+            <li>KPI definition, benchmark standardization</li>
+            <li>Cross-regional performance monitoring model</li>
+            <li>Automated cadence: daily/weekly executive visibility</li>
+          </ul>
+        </div>
+
+        <div class="frame">
+          <div class="label">
+            <span class="badge">Pillar 02</span>
+            <h3>Risk structuring</h3>
+          </div>
+          <p>Quantify exposure and segment volatility—so teams act early, not emotionally.</p>
+          <ul>
+            <li>Volatility segmentation and exception logic</li>
+            <li>Thresholds, heatmaps, early-signal triggers</li>
+            <li>Escalation design: what changes when risk appears</li>
+          </ul>
+        </div>
+
+        <div class="frame">
+          <div class="label">
+            <span class="badge">Pillar 03</span>
+            <h3>Capital alignment</h3>
+          </div>
+          <p>Reframe operations into financial visibility: cost discipline, efficiency, and scenario support.</p>
+          <ul>
+            <li>Variance decomposition and performance framing</li>
+            <li>ROI benchmarking and efficiency narratives</li>
+            <li>Scenario support for resource allocation decisions</li>
+          </ul>
+        </div>
+
+        <div class="frame">
+          <div class="label">
+            <span class="badge">Pillar 04</span>
+            <h3>Org alignment</h3>
+          </div>
+          <p>Make performance a shared language across functions—so growth is coordinated, not fragmented.</p>
+          <ul>
+            <li>Executive-ready storylines (signal → impact → action)</li>
+            <li>Cross-functional stakeholder alignment</li>
+            <li>Operating model clarity: ownership and cadence</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMPACT -->
+    <section class="section card" id="impact">
+      <div class="kicker">
+        <h2>Organizational impact</h2><div class="line"></div>
+      </div>
+      <p class="title">Outcomes that compound</p>
+      <p class="p">
+        My goal is to reduce ambiguity and improve decision quality—so growth becomes steadier and more capital-efficient.
+      </p>
+
+      <div class="sep"></div>
+
+      <div class="grid">
+        <div class="frame">
+          <div class="label">
+            <span class="badge">Decision latency</span>
+            <h3>Faster, calmer decisions</h3>
+          </div>
+          <ul>
+            <li>Reduced time-to-visibility through automated reporting cadence</li>
+            <li>Clear thresholds that distinguish signal from noise</li>
+            <li>Consistent weekly narrative for leadership alignment</li>
+          </ul>
+        </div>
+
+        <div class="frame">
+          <div class="label">
+            <span class="badge">Alignment</span>
+            <h3>One benchmark, many teams</h3>
+          </div>
+          <ul>
+            <li>Standardized KPIs for cross-regional comparability</li>
+            <li>Shared accountability model across partners and functions</li>
+            <li>Escalation rules that prevent reactive operations</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section card" id="experience">
+      <div class="kicker">
+        <h2>Experience</h2><div class="line"></div>
+      </div>
+      <p class="title">Selected roles</p>
+      <p class="p">
+        A compact view of roles aligned to growth governance, performance finance, and cross-functional operating models.
+      </p>
+
+      <div class="xp">
+        <div class="xp-item">
+          <div class="xp-top">
+            <div>
+              <div class="xp-role">GOFO · Performance Finance / Operations Analytics</div>
+              <div class="muted" style="font-size:13px;">Company-critical KPI governance · risk segmentation · automated cadence</div>
+            </div>
+            <div class="xp-meta">2025 – Present</div>
+          </div>
+          <ul class="xp-bullets">
+            <li>Led DNR performance governance, shaping benchmark logic across U.S. regions and partners.</li>
+            <li>Structured risk segmentation to quantify operational exposure and improve early-signal escalation.</li>
+            <li>Built automated performance visibility cadence to support capital-aware execution and decision alignment.</li>
+          </ul>
+        </div>
+
+        <div class="xp-item">
+          <div class="xp-top">
+            <div>
+              <div class="xp-role">We Independent · Performance Analytics</div>
+              <div class="muted" style="font-size:13px;">Segmentation · ROI framing · operational reporting structures</div>
+            </div>
+            <div class="xp-meta">2025</div>
+          </div>
+          <ul class="xp-bullets">
+            <li>Improved performance visibility via segmentation logic and structured tracking templates.</li>
+            <li>Built efficiency narratives to support prioritization and resource focus.</li>
+          </ul>
+        </div>
+
+        <div class="xp-item">
+          <div class="xp-top">
+            <div>
+              <div class="xp-role">Yucoo Inc. · Financial / Marketing Analytics</div>
+              <div class="muted" style="font-size:13px;">Budget control · variance decomposition · efficiency benchmarking</div>
+            </div>
+            <div class="xp-meta">2024 – 2025</div>
+          </div>
+          <ul class="xp-bullets">
+            <li>Conducted budget reconciliation and variance decomposition across multi-channel initiatives.</li>
+            <li>Supported forecast framing and efficiency benchmarking (ROI/CAC/ROAS) to protect growth discipline.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="quote">
+        Building toward Corporate Growth Architecture — where operational systems, financial discipline,
+        and organizational governance converge.
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Yizhen Jia · Warm design, rigorous thinking.
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
